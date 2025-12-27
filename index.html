@@ -1,31 +1,57 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Document Redactor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Doco Task Pane Add-in</title>
+    <!-- Office JS -->
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
 
-    <!-- Office JavaScript API -->
-    <script type="text/javascript" src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
-
-    <!-- Template styles -->
     <style>
-        body {
-            font-family: "Segoe UI", "Segoe UI Web (West European)", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
-            font-size: 14px;
-            margin: 0;
-            padding: 10px;
-        }
+      body {
+        font-family: Arial, sans-serif;
+        padding: 14px;
+      }
+      button {
+        padding: 10px 14px;
+        cursor: pointer;
+      }
+      #status {
+        margin-top: 10px;
+        white-space: pre-wrap;
+        font-size: 13px;
+      }
     </style>
-</head>
+  </head>
 
-<body class="">
-    <main id="app-body">
-        <h1>Doco Challenge</h1>
-    </main>
-    <script type="text/javascript" src="taskpane.js"></script>
-</body>
+  <body>
+    <h3>Document Redactor</h3>
+    <button id="run">Redact Document</button>
+    <div id="status"></div>
 
+    <!-- Load plain JS -->
+    <script src="redact.js"></script>
+
+    <script>
+      const statusEl = document.getElementById("status");
+
+      function log(msg) {
+        statusEl.textContent = msg;
+      }
+
+      Office.onReady(() => {
+        document.getElementById("run").onclick = async () => {
+          try {
+            log("Running redaction...");
+            await redactDocument();
+            log("Done ✅ (emails, phones, SSNs, credit cards redacted)");
+          } catch (e) {
+            console.error(e);
+            log("Error ❌\n" + (e?.message || String(e)));
+          }
+        };
+      });
+    </script>
+  </body>
 </html>
