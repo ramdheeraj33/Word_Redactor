@@ -60,9 +60,9 @@ The comments remain to show correct Desktop usage while keeping Word Web stable.
 
 Supported Environment:
 
-✅ Word on the Web (primary target)
+Word on the Web (primary target)
 
-⚠️ Word Desktop (redaction works; advanced features documented but disabled)
+Word Desktop (redaction works; advanced features documented but disabled)
 
 
 Deployment:
